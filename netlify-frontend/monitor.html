@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor Live - SIMON-TM</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-base: #0d1117;
+            --bg-card: #161b22;
+            --bg-card-hover: #1f242c;
+            --border-color: #30363d;
+            --border-color-muted: rgba(48, 54, 61, 0.5);
+            
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            --text-dark: #58a6ff;
+            
+            --blue-primary: #58a6ff;
+            --blue-bg: rgba(56, 139, 253, 0.1);
+            --blue-border: rgba(56, 139, 253, 0.25);
+            
+            --amber-primary: #d29922;
+            --amber-bg: rgba(210, 153, 34, 0.1);
+            --amber-border: rgba(210, 153, 34, 0.25);
+            
+            --emerald-primary: #3fb950;
+            --emerald-bg: rgba(63, 185, 80, 0.1);
+            --emerald-border: rgba(63, 185, 80, 0.25);
+            
+            --gray-primary: #8b949e;
+            --gray-bg: rgba(139, 148, 158, 0.1);
+            --gray-border: rgba(139, 148, 158, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Selection */
+        ::selection {
+            background-color: #1f6feb;
+            color: #ffffff;
+        }
+
+        /* Layout Wrapper */
+        .app-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            gap: 2rem;
+        }
+
+        /* Header Styles */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand a {
+            text-decoration: none;
+            color: inherit;
+            display: inline-block;
+            transition: opacity 0.2s ease;
+        }
+
+        .brand a:hover {
+            opacity: 0.85;
+        }
+
+        .brand h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #ffffff;
+            text-transform: uppercase;
+        }
+
+        .brand p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.125rem;
+        }
+
+        .system-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .clock-container {
+            text-align: right;
+        }
+
+        .clock-time {
+            font-size: 1.125rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-main);
+        }
+
+        .clock-date {
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 0.125rem;
+        }
+
+        .vertical-divider {
+            height: 2rem;
+            width: 1px;
+            background-color: #21262d;
+        }
+
+        /* Refresh Button */
+        .refresh-btn {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 0.625rem;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .refresh-btn:hover {
+            background-color: var(--bg-card-hover);
+            color: #ffffff;
+            border-color: #8b949e;
+        }
+
+        .refresh-btn svg {
+            height: 1rem;
+            width: 1rem;
+        }
+
+        /* Loading Pulse Badge */
+        .loading-pulse {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            height: 8px;
+            width: 8px;
+        }
+
+        .loading-pulse-ping {
+            position: absolute;
+            display: inline-flex;
+            height: 100%;
+            width: 100%;
+            border-radius: 50%;
+            background-color: #58a6ff;
+            opacity: 0.75;
+            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        .loading-pulse-dot {
+            position: relative;
+            display: inline-flex;
+            border-radius: 50%;
+            height: 8px;
+            width: 8px;
+            background-color: #1f6feb;
+        }
+
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Card System */
+        .card-flat {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            padding: 1.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.5rem;
+        }
+
+        /* Label custom colors */
+        .color-waiting { color: var(--amber-primary) !important; }
+        .color-processing { color: var(--blue-primary) !important; }
+        .color-completed { color: var(--emerald-primary) !important; }
+
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+            align-items: start;
+            flex-grow: 1;
+        }
+
+        /* Focus Area Panel */
+        .focus-container {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 340px;
+            gap: 1.5rem;
+        }
+
+        .focus-title-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--blue-primary);
+        }
+
+        .focus-subtitle-label {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+            margin-top: 0.125rem;
+        }
+
+        .focus-body {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .focus-empty-text {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            padding: 1.5rem 0;
+        }
+
+        .focus-number {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--blue-bg);
+            border: 1px solid var(--blue-border);
+            color: var(--blue-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.75rem;
+            font-weight: 700;
+            border-radius: 8px;
+            margin-bottom: 0.75rem;
+        }
+
+        .focus-vehicle {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.01em;
+        }
+
+        .focus-plate {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 0.25rem;
+        }
+
+        .focus-service {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-top: 1rem;
+        }
+
+        .focus-next-queue {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 0.75rem;
+            text-align: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* Board Area Panel */
+        .board-container {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            min-height: 480px;
+            gap: 1.5rem;
+        }
+
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.25rem;
+        }
+
+        .board-title h2 {
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #ffffff;
+        }
+
+        .board-title p {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+            margin-top: 0.125rem;
+        }
+
+        .board-controls {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        /* Form elements */
+        .search-input {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 0.375rem 0.75rem;
+            font-size: 0.75rem;
+            outline: none;
+            transition: border-color 0.15s ease;
+            width: 160px;
+        }
+
+        .search-input:focus {
+            border-color: var(--blue-primary);
+        }
+
+        .search-input::placeholder {
+            color: #484f58;
+        }
+
+        .filter-select {
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 0.375rem 0.625rem;
+            font-size: 0.75rem;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-select:focus {
+            border-color: var(--blue-primary);
+            color: var(--text-main);
+        }
+
+        /* Table Board Styles */
+        .table-container {
+            overflow-x: auto;
+            flex-grow: 1;
+        }
+
+        .table-board {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.75rem;
+        }
+
+        .table-board th {
+            font-size: 0.625rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+            padding-left: 0.5rem;
+        }
+
+        .table-board th.text-center, 
+        .table-board td.text-center {
+            text-align: center;
+        }
+
+        .table-board td {
+            padding: 0.875rem 0.5rem;
+            border-bottom: 1px solid var(--border-color-muted);
+            vertical-align: middle;
+        }
+
+        .table-row {
+            transition: background-color 0.15s ease;
+        }
+
+        .table-row:hover {
+            background-color: rgba(31, 36, 44, 0.4);
+        }
+
+        .col-ticket {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--blue-primary);
+        }
+
+        .col-vehicle-title {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .col-vehicle-plate {
+            font-size: 0.625rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-top: 0.125rem;
+        }
+
+        .col-service {
+            font-weight: 600;
+            color: #c9d1d9;
+        }
+
+        /* Dynamic badges */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.125rem 0.5rem;
+            font-size: 0.625rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-waiting {
+            background-color: var(--amber-bg);
+            color: var(--amber-primary);
+            border: 1px solid var(--amber-border);
+        }
+
+        .badge-processing {
+            background-color: var(--blue-bg);
+            color: var(--blue-primary);
+            border: 1px solid var(--blue-border);
+        }
+
+        .badge-completed {
+            background-color: var(--emerald-bg);
+            color: var(--emerald-primary);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .badge-default {
+            background-color: var(--gray-bg);
+            color: var(--gray-primary);
+            border: 1px solid var(--gray-border);
+        }
+
+        .table-empty-text {
+            color: var(--text-muted);
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .table-error-text {
+            color: #f85149;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        /* Footer Styles */
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+            font-size: 0.625rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+
+        .api-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .indicator-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background-color: var(--emerald-primary);
+            box-shadow: 0 0 8px var(--emerald-primary);
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 992px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .focus-container {
+                min-height: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.25rem;
+            }
+            
+            .system-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .board-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .board-controls {
+                width: 100%;
+                margin-top: 0.75rem;
+            }
+
+            .search-input {
+                width: 100%;
+                flex-grow: 1;
+            }
+
+            .filter-select {
+                width: 100%;
+                flex-grow: 1;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .app-wrapper {
+                padding: 1rem 0.5rem;
+                gap: 1.5rem;
+            }
+            .brand h1 {
+                font-size: 1.25rem;
+            }
+            .brand p {
+                font-size: 0.6875rem;
+            }
+            .clock-time {
+                font-size: 1rem;
+            }
+            .clock-date {
+                font-size: 0.55rem;
+            }
+            .stat-card {
+                padding: 1rem 0.75rem;
+            }
+            .stat-value {
+                font-size: 1.375rem;
+            }
+            .stat-label {
+                font-size: 0.5625rem;
+            }
+            .focus-container {
+                padding: 1.25rem;
+            }
+            .board-container {
+                padding: 1.25rem;
+            }
+            .board-title h2 {
+                font-size: 0.75rem;
+            }
+            .table-board {
+                font-size: 0.6875rem;
+            }
+            .table-board th {
+                font-size: 0.5625rem;
+                padding-bottom: 0.5rem;
+            }
+            .table-board td {
+                padding: 0.75rem 0.25rem;
+            }
+            .col-vehicle-plate {
+                font-size: 0.5625rem;
+            }
+            .badge {
+                font-size: 0.5625rem;
+                padding: 0.125rem 0.375rem;
+            }
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <!-- Header -->
+        <header class="header">
+            <div class="brand" style="display: flex; align-items: center; gap: 0.75rem;">
+                <img src="images/logo.jpg" alt="SIMON-TM Logo" style="height: 48px; width: 48px; border-radius: 8px;">
+                <div>
+                    <a href="index.html">
+                        <h1>SIMON-TM Monitor</h1>
+                    </a>
+                    <p>Papan Informasi Monitor Antrean Bengkel Terintegrasi</p>
+                </div>
+            </div>
+            
+            <!-- System Clock & Status -->
+            <div class="system-meta">
+                <div class="clock-container">
+                    <div id="live-clock" class="clock-time">00:00:00</div>
+                    <div id="live-date" class="clock-date">Memuat tanggal...</div>
+                </div>
+                <div class="vertical-divider"></div>
+                <button onclick="fetchQueues()" id="refresh-btn" class="refresh-btn">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.283 8H18.2" />
+                    </svg>
+                    <span id="loading-pulse" class="loading-pulse" style="display: none;">
+                        <span class="loading-pulse-ping"></span>
+                        <span class="loading-pulse-dot"></span>
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Overview Row -->
+        <section class="stats-grid">
+            <div class="card-flat stat-card">
+                <p class="stat-label">Total Antrean</p>
+                <p id="stat-total" class="stat-value">0</p>
+            </div>
+            <div class="card-flat stat-card">
+                <p class="stat-label color-waiting">Menunggu</p>
+                <p id="stat-waiting" class="stat-value color-waiting">0</p>
+            </div>
+            <div class="card-flat stat-card">
+                <p class="stat-label color-processing">Diproses</p>
+                <p id="stat-processing" class="stat-value color-processing">0</p>
+            </div>
+            <div class="card-flat stat-card">
+                <p class="stat-label color-completed">Selesai</p>
+                <p id="stat-completed" class="stat-value color-completed">0</p>
+            </div>
+        </section>
+
+        <!-- Main Display Grid -->
+        <main class="main-grid">
+            
+            <!-- Left Side: Live Processing Focus -->
+            <section class="card-flat focus-container">
+                <div>
+                    <h2 class="focus-title-label">Sedang Servis</h2>
+                    <p class="focus-subtitle-label">Antrean yang sedang dikerjakan mekanik saat ini</p>
+                </div>
+
+                <div id="active-focus-container" class="focus-body">
+                    <div class="focus-empty-text">Tidak ada antrean yang sedang diproses.</div>
+                </div>
+
+                <div class="focus-next-queue">
+                    <span id="next-queue-badge">
+                        Antrean Berikutnya: -
+                    </span>
+                </div>
+            </section>
+
+            <!-- Right Side: Full Queue Board -->
+            <section class="card-flat board-container">
+                <!-- Board Controls -->
+                <div class="board-header">
+                    <div class="board-title">
+                        <h2>Daftar Urutan Antrean</h2>
+                        <p>Memantau seluruh urutan antrean kendaraan</p>
+                    </div>
+                    
+                    <!-- Inline Search & Filter -->
+                    <div class="board-controls">
+                        <input type="text" id="board-search" oninput="filterBoard()" 
+                               placeholder="Cari plat / antrean..." 
+                               class="search-input">
+                        
+                        <select id="board-filter" onchange="filterBoard()" class="filter-select">
+                            <option value="semua">Semua</option>
+                            <option value="menunggu">Menunggu</option>
+                            <option value="diproses">Diproses</option>
+                            <option value="selesai">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Table Content -->
+                <div class="table-container">
+                    <table class="table-board">
+                        <thead>
+                            <tr>
+                                <th style="width: 20%; padding-left: 0.5rem;">No. Tiket</th>
+                                <th style="width: 35%;">Kendaraan</th>
+                                <th style="width: 25%;">Layanan</th>
+                                <th style="width: 20%; text-align: center;">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="queues-table-body">
+                            <tr>
+                                <td colspan="4" class="table-empty-text">Memuat data antrean...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div>&copy; 2026 SIMON-TM Bengkel.</div>
+            <div class="api-indicator">
+                <span class="indicator-dot"></span>
+                <span>Terhubung dengan API Server</span>
+            </div>
+        </footer>
+        
+    </div>
+
+    <!-- JavaScript logic -->
+    <script>
+        // Configuration
+        const BACKEND_URL = 'http://localhost:8000';
+        const API_URL = BACKEND_URL + '/api/queues';
+
+        let allQueues = [];
+
+        // 1. Fetch data from API
+        async function fetchQueues() {
+            const pulse = document.getElementById('loading-pulse');
+            if (pulse) pulse.style.display = 'flex';
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('Network response was not OK');
+                
+                allQueues = await response.json();
+                
+                updateStats();
+                updateActiveFocus();
+                renderTable(allQueues);
+            } catch (error) {
+                console.error('Fetch error:', error);
+                document.getElementById('queues-table-body').innerHTML = `
+                    <tr>
+                        <td colspan="4" class="table-error-text">
+                            Gagal terhubung dengan server API (${API_URL}). Pastikan backend Laravel Anda sedang menyala.
+                        </td>
+                    </tr>
+                `;
+            } finally {
+                setTimeout(() => {
+                    if (pulse) pulse.style.display = 'none';
+                }, 400);
+            }
+        }
+
+        // 2. Update Stats Counter
+        function updateStats() {
+            const total = allQueues.length;
+            const waiting = allQueues.filter(q => q.status === 'menunggu').length;
+            const processing = allQueues.filter(q => q.status === 'diproses').length;
+            const completed = allQueues.filter(q => q.status === 'selesai').length;
+
+            document.getElementById('stat-total').innerText = total;
+            document.getElementById('stat-waiting').innerText = waiting;
+            document.getElementById('stat-processing').innerText = processing;
+            document.getElementById('stat-completed').innerText = completed;
+        }
+
+        // 3. Update active service focus card
+        function updateActiveFocus() {
+            const container = document.getElementById('active-focus-container');
+            const nextBadge = document.getElementById('next-queue-badge');
+
+            const activeQueues = allQueues.filter(q => q.status === 'diproses');
+            const waitingQueues = allQueues.filter(q => q.status === 'menunggu');
+
+            if (activeQueues.length > 0) {
+                const active = activeQueues[0];
+                container.innerHTML = `
+                    <div class="focus-number">
+                        ${active.queue_number}
+                    </div>
+                    <h3 class="focus-vehicle">${active.vehicle_name}</h3>
+                    <p class="focus-plate">${active.plate_number}</p>
+                    <p class="focus-service">Layanan: ${active.service?.service_name || 'Layanan Umum'}</p>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="focus-empty-text">Tidak ada antrean yang sedang diproses.</div>
+                `;
+            }
+
+            if (waitingQueues.length > 0) {
+                // Next queue is the oldest waiting queue
+                const nextQueue = waitingQueues[0]; 
+                nextBadge.innerText = `Antrean Berikutnya: ${nextQueue.queue_number} (${nextQueue.vehicle_name})`;
+            } else {
+                nextBadge.innerText = `Antrean Berikutnya: -`;
+            }
+        }
+
+        // 4. Render Table list
+        function renderTable(data) {
+            const tbody = document.getElementById('queues-table-body');
+            
+            if (data.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="table-empty-text">Tidak ada antrean terdaftar.</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            data.forEach(queue => {
+                let statusBadge = '';
+                if (queue.status === 'menunggu') {
+                    statusBadge = `<span class="badge badge-waiting">Menunggu</span>`;
+                } else if (queue.status === 'diproses') {
+                    statusBadge = `<span class="badge badge-processing">Diproses</span>`;
+                } else {
+                    statusBadge = `<span class="badge badge-completed">Selesai</span>`;
+                }
+
+                const tr = document.createElement('tr');
+                tr.className = 'table-row';
+                tr.innerHTML = `
+                    <td style="padding-left: 0.5rem;" class="col-ticket">${queue.queue_number}</td>
+                    <td>
+                        <div class="col-vehicle-title">${queue.vehicle_name}</div>
+                        <div class="col-vehicle-plate">${queue.plate_number}</div>
+                    </td>
+                    <td class="col-service">${queue.service?.service_name || 'Layanan Umum'}</td>
+                    <td class="text-center">${statusBadge}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // 5. Search and filter logic
+        function filterBoard() {
+            const search = document.getElementById('board-search').value.toLowerCase();
+            const filter = document.getElementById('board-filter').value;
+
+            let filtered = allQueues;
+
+            if (search) {
+                filtered = filtered.filter(q => 
+                    q.queue_number.toLowerCase().includes(search) ||
+                    q.vehicle_name.toLowerCase().includes(search) ||
+                    q.plate_number.toLowerCase().includes(search)
+                );
+            }
+
+            if (filter !== 'semua') {
+                filtered = filtered.filter(q => q.status === filter);
+            }
+
+            renderTable(filtered);
+        }
+
+        // 6. Clock & Date Tick
+        function initClock() {
+            const clock = document.getElementById('live-clock');
+            const dateEl = document.getElementById('live-date');
+
+            function tick() {
+                const now = new Date();
+                clock.innerText = now.toLocaleTimeString('id-ID', { hour12: false });
+                
+                const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+                dateEl.innerText = now.toLocaleDateString('id-ID', options);
+            }
+            
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        initClock();
+        fetchQueues();
+        setInterval(fetchQueues, 10000);
+    </script>
+</body>
+</html>

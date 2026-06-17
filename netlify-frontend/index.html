@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - SIMON-TM</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/jpeg" href="images/logo.jpg">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Stylesheet -->
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-base: #0d1117;
+            --bg-card: #161b22;
+            --bg-card-hover: #1f242c;
+            --border-color: #30363d;
+            --border-color-muted: rgba(48, 54, 61, 0.5);
+            
+            --text-main: #f0f6fc;
+            --text-muted: #8b949e;
+            
+            --blue-primary: #58a6ff;
+            --blue-hover: #1f6feb;
+            --blue-bg: rgba(56, 139, 253, 0.1);
+            --blue-border: rgba(56, 139, 253, 0.25);
+            
+            --amber-primary: #d29922;
+            --amber-bg: rgba(210, 153, 34, 0.1);
+            --amber-border: rgba(210, 153, 34, 0.25);
+            
+            --emerald-primary: #3fb950;
+            --emerald-bg: rgba(63, 185, 80, 0.1);
+            --emerald-border: rgba(63, 185, 80, 0.25);
+            
+            --red-primary: #f85149;
+            --red-bg: rgba(248, 81, 73, 0.1);
+            --red-border: rgba(248, 81, 73, 0.25);
+            
+            --gray-primary: #8b949e;
+            --gray-bg: rgba(139, 148, 158, 0.1);
+            --gray-border: rgba(139, 148, 158, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            height: 100%;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            scroll-behavior: smooth;
+        }
+
+        /* Layout Wrapper */
+        .app-wrapper {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header / Navbar */
+        .navbar {
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(13, 17, 23, 0.8);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1rem 0;
+        }
+
+        .navbar-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: #ffffff;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            text-transform: uppercase;
+        }
+
+        .logo-badge {
+            background-color: var(--blue-bg);
+            color: var(--blue-primary);
+            border: 1px solid var(--blue-border);
+            font-size: 0.625rem;
+            font-weight: 700;
+            padding: 0.125rem 0.5rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        /* Buttons */
+        .btn-custom {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            gap: 0.5rem;
+        }
+
+        .btn-primary-custom {
+            background-color: #1f6feb;
+            border: 1px solid #388bfd;
+            color: #ffffff;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #1a5fb4;
+            border-color: #58a6ff;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-custom {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline-custom:hover {
+            background-color: var(--bg-card-hover);
+            border-color: #8b949e;
+            transform: translateY(-1px);
+        }
+
+        .btn-sm-custom {
+            padding: 0.375rem 0.875rem;
+            font-size: 0.75rem;
+            border-radius: 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 5rem 0 3.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Glowing background blobs */
+        .hero-glow {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(56, 139, 253, 0.15) 0%, rgba(13, 17, 23, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: #ffffff;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero h2 span {
+            color: var(--blue-primary);
+        }
+
+        .hero p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        /* Stats Row */
+        .stats-section {
+            padding: 2rem 0;
+        }
+
+        .stats-wrapper {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .stat-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            transition: border-color 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: var(--border-color-muted);
+        }
+
+        .stat-label {
+            font-size: 0.625rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .color-waiting { color: var(--amber-primary); }
+        .color-processing { color: var(--blue-primary); }
+        .color-completed { color: var(--emerald-primary); }
+
+        /* Interactive Checker Section */
+        .checker-section {
+            padding: 3rem 0;
+        }
+
+        .checker-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .checker-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .checker-subtitle {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .checker-form {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .checker-input {
+            flex-grow: 1;
+            background-color: var(--bg-base);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            outline: none;
+            transition: all 0.15s ease;
+        }
+
+        .checker-input:focus {
+            border-color: var(--blue-primary);
+            box-shadow: 0 0 0 2px rgba(88, 166, 255, 0.15);
+        }
+
+        .checker-input::placeholder {
+            color: #484f58;
+        }
+
+        /* Result Panel */
+        .checker-result {
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            display: none;
+        }
+
+        .result-box {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .result-ticket {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--blue-primary);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.625rem;
+            font-size: 0.6875rem;
+            font-weight: 700;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-waiting {
+            background-color: var(--amber-bg);
+            color: var(--amber-primary);
+            border: 1px solid var(--amber-border);
+        }
+
+        .badge-processing {
+            background-color: var(--blue-bg);
+            color: var(--blue-primary);
+            border: 1px solid var(--blue-border);
+        }
+
+        .badge-completed {
+            background-color: var(--emerald-bg);
+            color: var(--emerald-primary);
+            border: 1px solid var(--emerald-border);
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            background-color: rgba(13, 17, 23, 0.4);
+            border: 1px solid var(--border-color-muted);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .result-item-label {
+            font-size: 0.6875rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .result-item-value {
+            font-size: 0.875rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 0.125rem;
+        }
+
+        .result-position-alert {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background-color: var(--blue-bg);
+            border: 1px solid var(--blue-border);
+            color: var(--blue-primary);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.8125rem;
+        }
+
+        .result-position-alert.completed {
+            background-color: var(--emerald-bg);
+            border: 1px solid var(--emerald-border);
+            color: var(--emerald-primary);
+        }
+
+        .result-error {
+            color: var(--red-primary);
+            background-color: var(--red-bg);
+            border: 1px solid var(--red-border);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.8125rem;
+            text-align: center;
+            display: none;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: -0.02em;
+        }
+
+        .section-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            transition: all 0.2s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-2px);
+            border-color: #8b949e;
+        }
+
+        .feature-icon {
+            height: 2.25rem;
+            width: 2.25rem;
+            background-color: var(--blue-bg);
+            border: 1px solid var(--blue-border);
+            color: var(--blue-primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Workflow steps */
+        .steps-section {
+            padding: 4rem 0;
+            border-top: 1px solid var(--border-color);
+            background-color: rgba(22, 27, 34, 0.2);
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+            padding: 1rem;
+        }
+
+        .step-number {
+            height: 3rem;
+            width: 3rem;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 2px solid var(--border-color);
+            color: var(--blue-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 1.25rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-item h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-item p {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 0;
+            background-color: var(--bg-base);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .api-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .indicator-dot {
+            height: 8px;
+            width: 8px;
+            border-radius: 50%;
+            background-color: var(--emerald-primary);
+            box-shadow: 0 0 8px var(--emerald-primary);
+        }
+
+        .indicator-dot.offline {
+            background-color: var(--red-primary);
+            box-shadow: 0 0 8px var(--red-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero {
+                padding: 4rem 0 2.5rem;
+            }
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .steps-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2.125rem;
+            }
+            .stats-wrapper {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .checker-form {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .hero-actions {
+                flex-direction: column;
+                width: 100%;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+            .hero-actions .btn-custom {
+                width: 100%;
+            }
+            .navbar-content {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+                width: 100%;
+                gap: 1.25rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+            .hero h2 {
+                font-size: 1.75rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+                margin-bottom: 1.75rem;
+            }
+            .stat-card {
+                padding: 1rem 0.75rem;
+            }
+            .stat-value {
+                font-size: 1.375rem;
+            }
+            .stat-label {
+                font-size: 0.5625rem;
+            }
+            .checker-card {
+                padding: 1.25rem;
+            }
+            .result-grid {
+                grid-template-columns: 1fr;
+                gap: 0.75rem;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-wrapper">
+        
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="container navbar-content">
+                <a href="index.html" class="brand-logo">
+                    <img src="images/logo.jpg" alt="SIMON-TM Logo" style="height: 36px; width: 36px; border-radius: 6px;">
+                    <span class="logo-text">SIMON-TM</span>
+                    <span class="logo-badge">Bengkel</span>
+                </a>
+                <div class="nav-links">
+                    <a href="monitor.html" class="nav-link">Monitor Live</a>
+                    <a href="#checker" class="nav-link">Cek Status</a>
+                    <a id="nav-booking-link" href="http://127.0.0.1:8000/login" class="btn-custom btn-primary-custom btn-sm-custom">Ambil Antrean</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main>
+            
+            <!-- Hero -->
+            <section class="hero">
+                <div class="hero-glow"></div>
+                <div class="container">
+                    <h2>Pantau & Kelola <span>Antrean Bengkel</span> Secara Real-Time</h2>
+                    <p>Sistem Informasi Monitor Antrean Bengkel SIMON-TM. Dapatkan nomor tiket antrean secara online dan pantau langsung proses servis kendaraan Anda dari mana saja.</p>
+                    <div class="hero-actions">
+                        <a href="monitor.html" class="btn-custom btn-primary-custom">
+                            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                            Layar Monitor Utama
+                        </a>
+                        <a id="hero-booking-link" href="http://127.0.0.1:8000/register" class="btn-custom btn-outline-custom">
+                            Registrasi Akun Baru
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Bar -->
+            <section class="stats-section">
+                <div class="container">
+                    <div class="stats-wrapper">
+                        <div class="stat-card">
+                            <p class="stat-label">Total Antrean Hari Ini</p>
+                            <p id="stat-total" class="stat-value">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-label color-waiting">Menunggu</p>
+                            <p id="stat-waiting" class="stat-value color-waiting">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-label color-processing">Sedang Diproses</p>
+                            <p id="stat-processing" class="stat-value color-processing">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-label color-completed">Selesai</p>
+                            <p id="stat-completed" class="stat-value color-completed">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Checker Card -->
+            <section id="checker" class="checker-section">
+                <div class="container">
+                    <div class="checker-card">
+                        <h3 class="checker-title">Cek Status Antrean Saya</h3>
+                        <p class="checker-subtitle">Masukkan nomor plat nomor kendaraan atau nomor tiket antrean Anda untuk melacak posisi secara langsung.</p>
+                        
+                        <div class="checker-form">
+                            <input type="text" id="check-query" placeholder="Contoh: B 1234 CD atau A-001..." class="checker-input">
+                            <button onclick="checkQueueStatus()" class="btn-custom btn-primary-custom">Cari Antrean</button>
+                        </div>
+
+                        <!-- Result Box -->
+                        <div id="checker-result" class="checker-result">
+                            <div class="result-box">
+                                <div class="result-header">
+                                    <span id="res-ticket" class="result-ticket">TICKET-XXX</span>
+                                    <span id="res-status-badge" class="badge badge-waiting">Menunggu</span>
+                                </div>
+                                
+                                <div class="result-grid">
+                                    <div>
+                                        <p class="result-item-label">Kendaraan</p>
+                                        <p id="res-vehicle" class="result-item-value">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="result-item-label">Plat Nomor</p>
+                                        <p id="res-plate" class="result-item-value">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="result-item-label">Jenis Layanan</p>
+                                        <p id="res-service" class="result-item-value">-</p>
+                                    </div>
+                                    <div>
+                                        <p class="result-item-label">Estimasi</p>
+                                        <p id="res-time" class="result-item-value">-</p>
+                                    </div>
+                                </div>
+
+                                <div id="res-alert-position" class="result-position-alert">
+                                    Ada <strong><span id="res-ahead-count">0</span> kendaraan</strong> di depan Anda sebelum giliran servis Anda tiba.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error Box -->
+                        <div id="checker-error" class="result-error">
+                            Data antrean tidak ditemukan. Mohon periksa kembali nomor tiket atau plat nomor kendaraan Anda.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="features-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Fitur Unggulan SIMON-TM</h2>
+                        <p class="section-subtitle">Didesain untuk memberikan transparansi dan efisiensi antrean servis.</p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                            </div>
+                            <h3>Update Real-time</h3>
+                            <p>Status pengerjaan antrean diperbarui secara instan dari panel mekanik langsung ke layar monitor utama.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                            <h3>Booking Mandiri</h3>
+                            <p>Ambil tiket antrean kapan pun dan di mana pun. Cukup login ke portal pelanggan untuk mendaftar antrean.</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                </svg>
+                            </div>
+                            <h3>Integrasi API Terbuka</h3>
+                            <p>Sistem frontend statis dapat dengan mudah dihosting di Netlify secara terpisah dari server database utama.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Steps -->
+            <section class="steps-section">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Alur Kerja Antrean</h2>
+                        <p class="section-subtitle">Hanya butuh 3 langkah mudah untuk menyelesaikan proses servis Anda.</p>
+                    </div>
+
+                    <div class="steps-grid">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <h3>Daftar Tiket Online</h3>
+                            <p>Pelanggan mendaftarkan kendaraan dan tipe layanan melalui portal booking web Laravel.</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <h3>Pantau Antrean</h3>
+                            <p>Lihat urutan antrean lewat layar monitor publik atau lacak plat nomor dari beranda ini.</p>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <h3>Mulai Servis</h3>
+                            <p>Datang ke bengkel saat nomor antrean dipanggil dan mekanik mulai mengerjakan kendaraan.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container footer-content">
+                <div>&copy; 2026 SIMON-TM. Hak Cipta Dilindungi.</div>
+                <div class="api-indicator">
+                    <span id="api-status-dot" class="indicator-dot"></span>
+                    <span id="api-status-text">Menghubungkan ke API...</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Javascript -->
+    <script>
+        // Configuration
+        const BACKEND_URL = 'http://localhost:8000';
+        const API_URL = BACKEND_URL + '/api/queues';
+
+        // Update booking URLs dynamically based on configuration
+        document.getElementById('nav-booking-link').href = BACKEND_URL + '/login';
+        document.getElementById('hero-booking-link').href = BACKEND_URL + '/register';
+
+        let allQueues = [];
+
+        // Fetch Stats
+        async function fetchStats() {
+            const dot = document.getElementById('api-status-dot');
+            const text = document.getElementById('api-status-text');
+
+            try {
+                const response = await fetch(API_URL);
+                if (!response.ok) throw new Error('API offline');
+                
+                allQueues = await response.json();
+                
+                // Update stats counter
+                const total = allQueues.length;
+                const waiting = allQueues.filter(q => q.status === 'menunggu').length;
+                const processing = allQueues.filter(q => q.status === 'diproses').length;
+                const completed = allQueues.filter(q => q.status === 'selesai').length;
+
+                document.getElementById('stat-total').innerText = total;
+                document.getElementById('stat-waiting').innerText = waiting;
+                document.getElementById('stat-processing').innerText = processing;
+                document.getElementById('stat-completed').innerText = completed;
+
+                // Update Indicator
+                dot.className = 'indicator-dot';
+                text.innerText = 'Server API Terhubung';
+            } catch (error) {
+                console.error('API connection failed:', error);
+                dot.className = 'indicator-dot offline';
+                text.innerText = 'Server API Terputus';
+            }
+        }
+
+        // Search/Check Queue Status
+        function checkQueueStatus() {
+            const query = document.getElementById('check-query').value.trim().toLowerCase();
+            const resultBox = document.getElementById('checker-result');
+            const errorBox = document.getElementById('checker-error');
+
+            if (!query) {
+                resultBox.style.display = 'none';
+                errorBox.style.display = 'none';
+                return;
+            }
+
+            // Find matching queue by queue_number or plate_number
+            const matchedQueue = allQueues.find(q => 
+                q.queue_number.toLowerCase() === query || 
+                q.plate_number.toLowerCase().replace(/\s+/g, '') === query.replace(/\s+/g, '')
+            );
+
+            if (matchedQueue) {
+                errorBox.style.display = 'none';
+                resultBox.style.display = 'block';
+
+                document.getElementById('res-ticket').innerText = matchedQueue.queue_number;
+                document.getElementById('res-vehicle').innerText = matchedQueue.vehicle_name;
+                document.getElementById('res-plate').innerText = matchedQueue.plate_number;
+                document.getElementById('res-service').innerText = matchedQueue.service?.service_name || 'Layanan Umum';
+
+                // Status configuration
+                const statusBadge = document.getElementById('res-status-badge');
+                const aheadAlert = document.getElementById('res-alert-position');
+                const aheadCount = document.getElementById('res-ahead-count');
+
+                statusBadge.className = 'badge';
+                
+                if (matchedQueue.status === 'menunggu') {
+                    statusBadge.innerText = 'Menunggu';
+                    statusBadge.classList.add('badge-waiting');
+                    
+                    // Calculate how many waiting tickets have smaller ID/number
+                    // Queues are sorted chronologically, so we calculate the index of the queue in the list of waiting queues
+                    const waitingQueues = allQueues.filter(q => q.status === 'menunggu');
+                    // Find position
+                    const positionIndex = waitingQueues.findIndex(q => q.id === matchedQueue.id);
+                    
+                    aheadAlert.style.display = 'flex';
+                    aheadAlert.className = 'result-position-alert';
+                    aheadCount.innerText = positionIndex;
+                    document.getElementById('res-time').innerText = '~' + (positionIndex * 15 + 15) + ' Menit';
+                } else if (matchedQueue.status === 'diproses') {
+                    statusBadge.innerText = 'Diproses';
+                    statusBadge.classList.add('badge-processing');
+                    
+                    aheadAlert.style.display = 'flex';
+                    aheadAlert.className = 'result-position-alert';
+                    aheadCount.innerText = '0';
+                    document.getElementById('res-time').innerText = 'Sedang dikerjakan';
+                } else {
+                    statusBadge.innerText = 'Selesai';
+                    statusBadge.classList.add('badge-completed');
+                    
+                    aheadAlert.style.display = 'flex';
+                    aheadAlert.className = 'result-position-alert completed';
+                    aheadAlert.innerHTML = 'Servis kendaraan Anda telah <strong>Selesai</strong>. Silakan selesaikan pembayaran di kasir.';
+                    document.getElementById('res-time').innerText = 'Selesai';
+                }
+            } else {
+                resultBox.style.display = 'none';
+                errorBox.style.display = 'block';
+            }
+        }
+
+        // Initialize and refresh interval
+        fetchStats();
+        setInterval(fetchStats, 8000);
+    </script>
+</body>
+</html>
